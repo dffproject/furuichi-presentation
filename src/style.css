@@ -21,6 +21,10 @@ html {
   scroll-behavior: smooth;
 }
 
+[id] {
+  scroll-margin-top: 18px;
+}
+
 body {
   margin: 0;
   background: #d9d9d9;
@@ -41,6 +45,69 @@ body {
 img {
   max-width: 100%;
   display: block;
+}
+
+/* =========================================
+   サイドメニュー
+   ========================================= */
+.side-menu-toggle {
+  position: fixed;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.side-menu-button,
+.side-menu-overlay {
+  display: none;
+}
+
+.side-menu {
+  position: fixed;
+  top: 18px;
+  left: calc(50% - 620px);
+  z-index: 30;
+  width: 150px;
+}
+
+.side-menu-inner {
+  border-top: 3px solid var(--accent-dark);
+  border-bottom: 1px solid #aaa;
+  background: rgba(248, 247, 243, .96);
+  padding: 14px 12px 10px;
+}
+
+.side-menu-title {
+  margin: 0 0 8px;
+  color: var(--accent-dark);
+  font-family: serif;
+  font-size: 14px;
+  font-weight: 700;
+  text-align: center;
+}
+
+.side-menu nav {
+  display: flex;
+  flex-direction: column;
+}
+
+.side-menu a {
+  padding: 7px 6px;
+  border-top: 1px solid #ddd;
+  color: #555;
+  font-size: 12px;
+  text-decoration: none;
+}
+
+.side-menu a:first-child {
+  border-top: 0;
+}
+
+.side-menu a:hover,
+.side-menu a:focus-visible {
+  background: #ece8c9;
+  color: #4f4900;
 }
 
 /* =========================================
@@ -320,6 +387,97 @@ footer p {
 /* =========================================
    スマホ
    ========================================= */
+@media (max-width: 1100px) {
+  .side-menu {
+    top: 0;
+    left: 0;
+    width: min(280px, 82vw);
+    height: 100dvh;
+    transform: translateX(-100%);
+    transition: transform .22s ease;
+  }
+
+  .side-menu-inner {
+    height: 100%;
+    border: 0;
+    border-right: 1px solid #aaa;
+    background: var(--paper);
+    padding: 76px 18px 20px;
+  }
+
+  .side-menu-title {
+    margin-bottom: 16px;
+    font-size: 16px;
+  }
+
+  .side-menu a {
+    padding: 12px 10px;
+    font-size: 14px;
+  }
+
+  .side-menu-button {
+    position: fixed;
+    top: 14px;
+    left: 14px;
+    z-index: 50;
+    display: grid;
+    width: 44px;
+    height: 44px;
+    place-items: center;
+    border: 1px solid #aaa;
+    background: var(--paper);
+    cursor: pointer;
+  }
+
+  .side-menu-button span,
+  .side-menu-button span::before,
+  .side-menu-button span::after {
+    display: block;
+    width: 20px;
+    height: 2px;
+    background: var(--accent-dark);
+    content: "";
+  }
+
+  .side-menu-button span {
+    position: relative;
+  }
+
+  .side-menu-button span::before {
+    position: absolute;
+    top: -7px;
+  }
+
+  .side-menu-button span::after {
+    position: absolute;
+    top: 7px;
+  }
+
+  .side-menu-overlay {
+    position: fixed;
+    inset: 0;
+    z-index: 20;
+    display: block;
+    background: rgba(0, 0, 0, .28);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .22s ease;
+  }
+
+  .side-menu-toggle:checked ~ .side-menu {
+    transform: translateX(0);
+  }
+
+  .side-menu-toggle:checked ~ .side-menu-overlay {
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  [id] {
+    scroll-margin-top: 64px;
+  }
+}
+
 @media (max-width: 700px) {
   body {
     background: var(--bg);
