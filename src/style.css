@@ -126,8 +126,11 @@ img {
   text-decoration: none; /* 普段は下線を消す */
   
 }
-.visited-grid:hover {
+.visited-grid summary:hover {
    text-decoration: underline; /* カーソルを合わせたときに下線を出す */
+}
+.visited-grid summary {
+  cursor: pointer;
 }
 
 /* =========================================
