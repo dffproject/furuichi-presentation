@@ -123,6 +123,8 @@ img {
   margin: auto;
   text-align: center;
   font-size: 14px;
+  text-decoration: none; /* 普段は下線を消す */
+  text-decoration: underline; /* カーソルを合わせたときに下線を出す */
 }
 
 /* =========================================
