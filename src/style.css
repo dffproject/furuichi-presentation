@@ -190,6 +190,7 @@ img {
   margin: auto;
   text-align: center;
   font-size: 14px;
+  font-family: zen-antique, serif;
   text-decoration: none; /* 普段は下線を消す */
   
 }
@@ -305,6 +306,7 @@ img {
 .step h3 {
   min-height: 58px;
   margin: 0 0 12px;
+  font-family: zen-antique, serif;
   font-size: 15px;
   line-height: 1.5;
 }
@@ -366,6 +368,7 @@ img {
 .menu-card p {
   margin: 0;
   font-size: 14px;
+  font-family: zen-antique, serif;
   line-height: 1.6;
 }
 
