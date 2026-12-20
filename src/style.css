@@ -90,6 +90,7 @@ img {
 .side-menu nav {
   display: flex;
   flex-direction: column;
+  font-family: zen-antique, serif;
 }
 
 .side-menu a {
